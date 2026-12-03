@@ -70,6 +70,22 @@
       const count = Number(document.getElementById("tickets-count").value);
       const receipt = document.getElementById("receipt");
 
+      if (!name) {
+        receipt.style.display = "block";
+        receipt.style.background = "#fee2e2";
+        receipt.style.color = "#991b1b";
+        receipt.textContent = "Введите имя зрителя.";
+        return;
+      }
+
+      if (!Number.isInteger(count) || count <= 0) {
+        receipt.style.display = "block";
+        receipt.style.background = "#fee2e2";
+        receipt.style.color = "#991b1b";
+        receipt.textContent = "Укажите положительное целое количество билетов.";
+        return;
+      }
+
       const pricePerTicket = type === "vip" ? 300 : 1500;
       const total = pricePerTicket * count;
       receipt.style.display = "block";
